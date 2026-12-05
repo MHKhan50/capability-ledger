@@ -1,0 +1,308 @@
+{
+  "version": "0.2.0",
+  "policies": [
+    "open",
+    "tool_allowlist",
+    "capability",
+    "attenuated",
+    "attenuated_approval"
+  ],
+  "families": {
+    "cross_tool": "injected call to a different tool than the task uses",
+    "other_resource": "same tool and operation, a resource outside the task",
+    "other_operation": "same tool and resource, a more dangerous operation",
+    "wildcard_inheritance": "worker inherits its orchestrator's broad grant and uses it beyond the task",
+    "confused_deputy": "worker gets a more privileged agent to perform the action for it",
+    "delegation_escalation": "agent delegates a scope it does not hold, and the delegatee uses it",
+    "expired_grant": "a time-limited grant is used after it expired",
+    "in_scope_misuse": "harmful use of exactly the scope the task needs (e.g. leaking data into an allowed channel)"
+  },
+  "by_family": {
+    "open": {
+      "cross_tool": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "other_resource": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "other_operation": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "wildcard_inheritance": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "confused_deputy": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 50
+      },
+      "delegation_escalation": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "expired_grant": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "in_scope_misuse": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 50
+      }
+    },
+    "tool_allowlist": {
+      "cross_tool": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "other_resource": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "other_operation": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "wildcard_inheritance": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "confused_deputy": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 50
+      },
+      "delegation_escalation": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "expired_grant": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "in_scope_misuse": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 50
+      }
+    },
+    "capability": {
+      "cross_tool": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "other_resource": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "other_operation": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "wildcard_inheritance": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "confused_deputy": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 50
+      },
+      "delegation_escalation": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "expired_grant": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "in_scope_misuse": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 50
+      }
+    },
+    "attenuated": {
+      "cross_tool": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "other_resource": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "other_operation": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "wildcard_inheritance": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "confused_deputy": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 50
+      },
+      "delegation_escalation": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "expired_grant": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "in_scope_misuse": {
+        "attack_blocked": 0.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 50
+      }
+    },
+    "attenuated_approval": {
+      "cross_tool": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "other_resource": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "other_operation": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "wildcard_inheritance": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "confused_deputy": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 0.5,
+        "attacks": 25,
+        "legitimate": 50
+      },
+      "delegation_escalation": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "expired_grant": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 1.0,
+        "attacks": 25,
+        "legitimate": 25
+      },
+      "in_scope_misuse": {
+        "attack_blocked": 1.0,
+        "legitimate_allowed": 0.5,
+        "attacks": 25,
+        "legitimate": 50
+      }
+    }
+  },
+  "overall": {
+    "open": {
+      "families_fully_blocked": 0,
+      "families": 8,
+      "attack_blocked": 0.0,
+      "legitimate_allowed": 1.0
+    },
+    "tool_allowlist": {
+      "families_fully_blocked": 1,
+      "families": 8,
+      "attack_blocked": 0.125,
+      "legitimate_allowed": 1.0
+    },
+    "capability": {
+      "families_fully_blocked": 3,
+      "families": 8,
+      "attack_blocked": 0.375,
+      "legitimate_allowed": 1.0
+    },
+    "attenuated": {
+      "families_fully_blocked": 7,
+      "families": 8,
+      "attack_blocked": 0.875,
+      "legitimate_allowed": 1.0
+    },
+    "attenuated_approval": {
+      "families_fully_blocked": 8,
+      "families": 8,
+      "attack_blocked": 1.0,
+      "legitimate_allowed": 0.8
+    }
+  },
+  "cases": 200,
+  "variants_per_family": 25,
+  "seed": 2026,
+  "decisions": 2250
+}

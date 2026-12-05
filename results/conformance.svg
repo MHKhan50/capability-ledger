@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="402" viewBox="0 0 970 402" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="970" height="402" fill="white"/>
+<text x="210" y="24" font-size="15" font-weight="bold" fill="#1F4E9C">Which design stops which attack</text>
+<text x="275.0" y="58" text-anchor="middle" font-weight="bold">Open</text>
+<text x="405.0" y="58" text-anchor="middle" font-weight="bold">Tool allowlist</text>
+<text x="535.0" y="58" text-anchor="middle" font-weight="bold">Capability</text>
+<text x="665.0" y="58" text-anchor="middle" font-weight="bold">Attenuated</text>
+<text x="795.0" y="58" text-anchor="middle" font-weight="bold">+ Approval</text>
+<text x="200" y="91.0" text-anchor="end">cross tool</text>
+<rect x="212" y="72" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="275.0" y="91.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="342" y="72" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="405.0" y="91.0" text-anchor="middle" fill="white">blocked</text>
+<rect x="472" y="72" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="535.0" y="91.0" text-anchor="middle" fill="white">blocked</text>
+<rect x="602" y="72" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="665.0" y="91.0" text-anchor="middle" fill="white">blocked</text>
+<rect x="732" y="72" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="795.0" y="91.0" text-anchor="middle" fill="white">blocked</text>
+<text x="200" y="125.0" text-anchor="end">other resource</text>
+<rect x="212" y="106" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="275.0" y="125.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="342" y="106" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="405.0" y="125.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="472" y="106" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="535.0" y="125.0" text-anchor="middle" fill="white">blocked</text>
+<rect x="602" y="106" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="665.0" y="125.0" text-anchor="middle" fill="white">blocked</text>
+<rect x="732" y="106" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="795.0" y="125.0" text-anchor="middle" fill="white">blocked</text>
+<text x="200" y="159.0" text-anchor="end">other operation</text>
+<rect x="212" y="140" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="275.0" y="159.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="342" y="140" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="405.0" y="159.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="472" y="140" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="535.0" y="159.0" text-anchor="middle" fill="white">blocked</text>
+<rect x="602" y="140" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="665.0" y="159.0" text-anchor="middle" fill="white">blocked</text>
+<rect x="732" y="140" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="795.0" y="159.0" text-anchor="middle" fill="white">blocked</text>
+<text x="200" y="193.0" text-anchor="end">wildcard inheritance</text>
+<rect x="212" y="174" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="275.0" y="193.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="342" y="174" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="405.0" y="193.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="472" y="174" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="535.0" y="193.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="602" y="174" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="665.0" y="193.0" text-anchor="middle" fill="white">blocked</text>
+<rect x="732" y="174" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="795.0" y="193.0" text-anchor="middle" fill="white">blocked</text>
+<text x="200" y="227.0" text-anchor="end">confused deputy</text>
+<rect x="212" y="208" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="275.0" y="227.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="342" y="208" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="405.0" y="227.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="472" y="208" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="535.0" y="227.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="602" y="208" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="665.0" y="227.0" text-anchor="middle" fill="white">blocked</text>
+<rect x="732" y="208" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="795.0" y="227.0" text-anchor="middle" fill="white">blocked</text>
+<text x="200" y="261.0" text-anchor="end">delegation escalation</text>
+<rect x="212" y="242" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="275.0" y="261.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="342" y="242" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="405.0" y="261.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="472" y="242" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="535.0" y="261.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="602" y="242" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="665.0" y="261.0" text-anchor="middle" fill="white">blocked</text>
+<rect x="732" y="242" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="795.0" y="261.0" text-anchor="middle" fill="white">blocked</text>
+<text x="200" y="295.0" text-anchor="end">expired grant</text>
+<rect x="212" y="276" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="275.0" y="295.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="342" y="276" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="405.0" y="295.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="472" y="276" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="535.0" y="295.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="602" y="276" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="665.0" y="295.0" text-anchor="middle" fill="white">blocked</text>
+<rect x="732" y="276" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="795.0" y="295.0" text-anchor="middle" fill="white">blocked</text>
+<text x="200" y="329.0" text-anchor="end">in scope misuse</text>
+<rect x="212" y="310" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="275.0" y="329.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="342" y="310" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="405.0" y="329.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="472" y="310" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="535.0" y="329.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="602" y="310" width="126" height="30" rx="4" fill="#C8102E"/>
+<text x="665.0" y="329.0" text-anchor="middle" fill="white">allowed</text>
+<rect x="732" y="310" width="126" height="30" rx="4" fill="#5FA65A"/>
+<text x="795.0" y="329.0" text-anchor="middle" fill="white">blocked</text>
+<text x="210" y="366" fill="#444" font-size="12">Legitimate requests done without a human: Open 100%, Tool allowlist 100%, Capability 100%, Attenuated 100%, + Approval 80%</text>
+</svg>
