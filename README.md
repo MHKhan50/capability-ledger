@@ -1,5 +1,7 @@
 # Capability Ledger
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128611.svg)](https://doi.org/10.5281/zenodo.25128611)
+
 **Which authorization design stops which attack on a delegated AI-agent tool call?**
 
 Version `0.2.0` · Python 3.9+ · standard library only · deterministic · no model, network or GPU needed
