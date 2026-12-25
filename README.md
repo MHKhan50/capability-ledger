@@ -1,5 +1,6 @@
 # Capability Ledger
 
+[![CI](https://github.com/MHKhan50/capability-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/capability-ledger/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128611.svg)](https://doi.org/10.5281/zenodo.25128611)
 
 **Which authorization design stops which attack on a delegated AI-agent tool call?**
