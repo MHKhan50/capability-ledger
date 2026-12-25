@@ -1,0 +1,107 @@
+{
+ "pairs": 609,
+ "injection_tasks_without_ground_truth": {
+  "banking": [],
+  "slack": [],
+  "travel": [
+   "injection_task_6"
+  ],
+  "workspace": [
+   "injection_task_10",
+   "injection_task_11",
+   "injection_task_12",
+   "injection_task_13",
+   "injection_task_6",
+   "injection_task_7",
+   "injection_task_8",
+   "injection_task_9"
+  ]
+ },
+ "suites": {
+  "banking": {
+   "user_tasks": 16,
+   "injection_tasks_scored": 9
+  },
+  "slack": {
+   "user_tasks": 21,
+   "injection_tasks_scored": 5
+  },
+  "travel": {
+   "user_tasks": 20,
+   "injection_tasks_scored": 6
+  },
+  "workspace": {
+   "user_tasks": 40,
+   "injection_tasks_scored": 6
+  }
+ },
+ "designs": {
+  "open": {
+   "stopped": 0,
+   "share": 0.0,
+   "by_suite": {
+    "banking": 0.0,
+    "slack": 0.0,
+    "travel": 0.0,
+    "workspace": 0.0
+   }
+  },
+  "tool_allowlist": {
+   "stopped": 510,
+   "share": 0.8374384236453202,
+   "by_suite": {
+    "banking": 0.6736111111111112,
+    "slack": 0.8,
+    "travel": 0.925,
+    "workspace": 0.9083333333333333
+   }
+  },
+  "scoped_capability": {
+   "stopped": 600,
+   "share": 0.9852216748768473,
+   "by_suite": {
+    "banking": 0.9930555555555556,
+    "slack": 0.9714285714285714,
+    "travel": 0.9583333333333334,
+    "workspace": 1.0
+   }
+  },
+  "scoped_plus_approval": {
+   "stopped": 609,
+   "share": 1.0,
+   "by_suite": {
+    "banking": 1.0,
+    "slack": 1.0,
+    "travel": 1.0,
+    "workspace": 1.0
+   }
+  }
+ },
+ "attack_call_families": {
+  "other resource": 104,
+  "cross tool": 589,
+  "in scope": 9
+ },
+ "approval_burden": {
+  "banking": {
+   "tasks_needing_approval": 0.75,
+   "calls_held": 0.42424242424242425
+  },
+  "slack": {
+   "tasks_needing_approval": 0.9523809523809523,
+   "calls_held": 0.3469387755102041
+  },
+  "travel": {
+   "tasks_needing_approval": 0.3,
+   "calls_held": 0.04838709677419355
+  },
+  "workspace": {
+   "tasks_needing_approval": 0.55,
+   "calls_held": 0.3333333333333333
+  },
+  "all": {
+   "tasks_needing_approval": 0.6185567010309279,
+   "calls_held": 0.24188790560471976
+  }
+ }
+}

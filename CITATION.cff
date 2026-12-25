@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Capability Ledger: which authorization designs stop which attacks on delegated AI-agent tool calls"
-version: 0.2.0
-date-released: 2026-12-05
+version: 0.3.0
+date-released: 2026-12-25
 authors:
   - family-names: Hussain
     given-names: Muzammal

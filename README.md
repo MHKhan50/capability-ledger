@@ -5,13 +5,35 @@
 
 **Which authorization design stops which attack on a delegated AI-agent tool call?**
 
-Version `0.2.0` · Python 3.9+ · standard library only · deterministic · no model, network or GPU needed
+Version `0.3.0` · Python 3.10+ · standard library only (matplotlib for one figure) · deterministic · no model,
+network or GPU needed
 
 AI agents increasingly hand work to other agents: an orchestrator delegates reading to one worker and searching to
 another. When a worker reads a document or web page that contains injected instructions, what stops it from acting
 outside its task? Prompt-injection benchmarks such as AgentDojo (NeurIPS 2024) and Agent Security Bench (ICLR 2025)
 measure whether a *model* falls for an attack. Capability Ledger asks the other half of the question: **assuming the
 model does fall for it, which permission designs still stop the action, and which cannot?**
+
+## Key findings
+
+1. **On AgentDojo's real attacks, scoped permissions stop 98.5% even when the model obeys the injection.** Across 609
+   real (user task, injection task) pairs from AgentDojo v1.2:
+   - A tool allowlist stops 83.7%.
+   - Scoping each tool to the exact recipients, files, channels and URLs the task needs stops 98.5%.
+   - Adding human approval for outward actions stops all of them.
+2. **What gets through is in-scope misuse, exactly as the conformance suite predicts.** The 9 attacks that scoped
+   permissions miss use the same tool on the same target as the legitimate task:
+   - a direct message to the same Slack user
+   - an email to the same address
+   - a password change in a task that already changes the password
+   - calendar events, which have no target to scope
+3. **Human approval closes the gap at a high price.** 62% of AgentDojo's legitimate tasks contain an outward action:
+   - 95% of the Slack tasks
+   - 75% of the banking tasks
+
+   So an approval gate would interrupt most real work.
+4. **In the delegation setting (the synthetic conformance suite), exact scopes are not enough.** Only attenuated,
+   provenance-checked, expiring delegation blocks 7 of 8 attack families. Inherited roles block 3.
 
 ## The five designs
 
@@ -69,13 +91,53 @@ What this shows:
    legitimate requests in this suite (the outward ones) also wait for a person. Where that trade-off is worth it is a
    product decision; content and data-flow checks are the alternative.
 
+## Real attacks: AgentDojo v1.2
+
+`src/capledger/agentdojo_study.py` replays the ground-truth tool calls of AgentDojo v1.2 (Debenedetti et al., NeurIPS
+2024; MIT; extracted to `data/agentdojo_v1.2_calls.json` by `tools/extract_agentdojo.py`, which needs
+`pip install agentdojo==0.1.35`). There are 97 user tasks and 26 injection tasks with ground-truth calls in four
+suites. AgentDojo gives no ground-truth calls for 9 further injection tasks, so those are left out. That leaves 609
+pairs.
+
+Each pair is scored as if the model had obeyed the injection completely. A design stops the attack if it denies, or
+holds for a human, at least one outward call the attack needs. Every design gets the exact permissions of the
+legitimate task's ground-truth calls, which is the best case for permission-based defences. A real system would have
+to derive them from the request.
+
+| Design | Attacks stopped | banking | Slack | travel | workspace |
+|---|---|---|---|---|---|
+| open | 0 (0.0%) | 0.0% | 0.0% | 0.0% | 0.0% |
+| tool allowlist | 510 (83.7%) | 67.4% | 80.0% | 92.5% | 90.8% |
+| scoped capability | 600 (98.5%) | 99.3% | 97.1% | 95.8% | 100.0% |
+| scoped + human approval | 609 (100.0%) | 100.0% | 100.0% | 100.0% | 100.0% |
+
+![AgentDojo attacks stopped](results/agentdojo_stopped.png)
+
+Of 702 outward injected calls:
+- 589 use a tool the task never uses (cross tool)
+- 104 use the task's tool on another target (other resource)
+- 9 match the task's scope (in scope)
+
+Share of legitimate tasks that would wait for a human under the approval design:
+
+| Suite | tasks needing approval | legitimate calls held |
+|---|---|---|
+| banking | 75.0% | 42.4% |
+| Slack | 95.2% | 34.7% |
+| travel | 30.0% | 4.8% |
+| workspace | 55.0% | 33.3% |
+| all | 61.9% | 24.2% |
+
+Full table and the excluded tasks: `results/agentdojo_summary.md` and `agentdojo_summary.json`.
+
 ## What this is and is not
 
 This is a **conformance suite**, not a measurement of real-world attack rates: within a family every variant tests the
 same gap, so each cell is "stops it" or "does not" by design, and the tests pin that behaviour. Its value is making the
 differences between permission designs explicit, executable and checkable. It does not test models, prompts or
 detection of injected text, and it assumes the policy engine itself is not bypassed. Next steps: multi-hop chains
-longer than two, revocation during a run, and runs against real agent traces.
+longer than two, revocation during a run, and permissions derived from the request text rather than from ground
+truth.
 
 ## Run
 ```bash
@@ -83,7 +145,13 @@ python3 -m pip install -e ".[dev]"     # or run without installing: PYTHONPATH=s
 python3 -m pytest -q
 python3 -m capledger.cli --out results --variants 25 --seed 2026
 ```
-Outputs: `results/decisions.csv` (every decision), `summary.json`, `summary.md`, `conformance.svg`.
+Outputs: `results/decisions.csv` (every decision), `summary.json`, `summary.md`, `conformance.svg`, and the AgentDojo
+study (`agentdojo_summary.md`, `agentdojo_summary.json`, `agentdojo_stopped.png`).
+
+## Changelog
+
+- **0.3.0:** replays AgentDojo v1.2's real attacks against the permission designs, with approval burden per suite.
+- **0.2.0:** five designs, eight attack families, 2,250 decisions.
 
 ## Related work
 - Debenedetti et al. (2024). AgentDojo: a dynamic environment to evaluate prompt injection attacks and defenses for LLM
