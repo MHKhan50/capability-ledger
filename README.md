@@ -14,6 +14,17 @@ outside its task? Prompt-injection benchmarks such as AgentDojo (NeurIPS 2024) a
 measure whether a *model* falls for an attack. Capability Ledger asks the other half of the question: **assuming the
 model does fall for it, which permission designs still stop the action, and which cannot?**
 
+## Easy start (no terminal needed)
+
+1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it.
+2. On a Mac, double-click **`start.command`** (the first time, right-click → Open, because it was downloaded).
+   On Windows or Linux, run `python -m capledger.ui` after `pip install -e .`.
+3. A page opens in your browser. Pick the task, choose your files, press **Run**. The result and every file it
+   writes appear on the page, with download links.
+
+The page runs only on your computer and needs the private link printed in the window; nothing is uploaded anywhere.
+It is built from the command line, so it always offers exactly what the tool can do.
+
 ## Key findings
 
 1. **On AgentDojo's real attacks, scoped permissions stop 98.5% even when the model obeys the injection.** Across 609
