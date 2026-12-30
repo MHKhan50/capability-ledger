@@ -14,6 +14,30 @@ outside its task? Prompt-injection benchmarks such as AgentDojo (NeurIPS 2024) a
 measure whether a *model* falls for an attack. Capability Ledger asks the other half of the question: **assuming the
 model does fall for it, which permission designs still stop the action, and which cannot?**
 
+## Using the strongest design in practice
+
+`capledger.runtime` turns the delegation-safe design into a working ledger for real agents, without changing the
+study above.
+
+```bash
+capledger prove --steps 3          # every small world up to 3 actions: no widening, no live grant after revocation
+capledger cost --grants 1000       # time per check and per revocation
+capledger oauth https://www.googleapis.com/auth/gmail.send Mail.Read
+capledger verify ledger.json       # the hash-chained record is intact
+capledger stale ledger.json        # grants not used for 30 days
+capledger dashboard ledger.json    # results/ledger_dashboard.html
+```
+
+| Part | What it does |
+|---|---|
+| Ledger | issue, delegate (narrowed, never longer-lived), revoke (reaches everything delegated from it), holdings at any moment, every change in a hash chain |
+| Tokens | signed, bound to the holder, with caveats a holder can add but never remove (macaroon style) |
+| Least privilege | grants to drop and wildcards to narrow, from what an agent actually used |
+| OAuth | what Google, Microsoft and GitHub consent scopes hand an agent, and which reach other people |
+| Proof | bounded exhaustive check of the delegation, revocation and expiry rules |
+
+Guides: [which design to use](docs/CHOOSING.md) and [Roman Urdu](docs/urdu.md). A `Dockerfile` runs the commands.
+
 ## Easy start (no terminal needed)
 
 1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it.
