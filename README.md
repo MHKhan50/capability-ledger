@@ -130,7 +130,7 @@ Share of legitimate tasks that would wait for a human under the approval design:
 
 Full table and the excluded tasks: `results/agentdojo_summary.md` and `agentdojo_summary.json`.
 
-## What this is and is not
+## Limits: what this is and is not
 
 This is a **conformance suite**, not a measurement of real-world attack rates: within a family every variant tests the
 same gap, so each cell is "stops it" or "does not" by design, and the tests pin that behaviour. Its value is making the
