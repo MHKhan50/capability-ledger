@@ -17,6 +17,7 @@ agentdojo = ["agentdojo==0.1.35"]
 
 [project.scripts]
 capledger = "capledger.cli:main"
+capledger-mcp = "capledger.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -198,6 +198,18 @@ study (`agentdojo_summary.md`, `agentdojo_summary.json`, `agentdojo_stopped.png`
 ## Licence and citation
 MIT. See `CITATION.cff`.
 
+
+## Use it as an MCP server
+
+MCP (Model Context Protocol) is the open standard agents and AI apps use to find and call each other's tools.
+`capledger-mcp` (or `python -m capledger.mcp_server`) starts capability-ledger as an MCP server over stdio, with no extra packages:
+its commands become tools that MUAVİN, other agents, or any MCP client can call. Commands that serve, send, publish
+or delete are not offered, so a person still takes those steps. A client configuration looks like:
+
+```json
+{"mcpServers": {"capledger": {"command": "capledger-mcp"}}}
+```
+
 ## Authors
 
 **Muzammal Hussain**
