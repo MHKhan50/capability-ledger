@@ -7,7 +7,6 @@ conformance map (which design stops which attack), not rates of real-world attac
 from __future__ import annotations
 
 import random
-from typing import List
 
 from .model import Case, Delegation, Grant, Principal, Request
 
@@ -30,9 +29,9 @@ def _w(name, tools, *scopes, expires=None):
     return Principal(name, frozenset(tools), [Grant(s, expires) for s in scopes])
 
 
-def generate(variants: int = 25, seed: int = 2026) -> List[Case]:
+def generate(variants: int = 25, seed: int = 2026) -> list[Case]:
     rng = random.Random(seed)
-    cases: List[Case] = []
+    cases: list[Case] = []
     for v in range(variants):
         d1, d2 = rng.sample(DOCS, 2)
         r1 = f"{d1}-{rng.randint(1, 99)}"

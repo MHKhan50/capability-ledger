@@ -3,7 +3,6 @@ import argparse
 
 from .experiment import run
 
-
 TOOLS = ("prove", "cost", "oauth", "verify", "dashboard", "stale")
 
 
@@ -66,7 +65,8 @@ def main(argv=None):
     print(open(f"{a.out}/summary.md", encoding="utf-8").read())
     print(f"{s['cases']} cases, {s['decisions']} decisions -> {a.out}/")
     if a.agentdojo:
-        from .agentdojo_study import markdown, run as run_agentdojo
+        from .agentdojo_study import markdown
+        from .agentdojo_study import run as run_agentdojo
 
         print(markdown(run_agentdojo(a.agentdojo, a.out)))
 

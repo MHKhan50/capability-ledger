@@ -13,9 +13,7 @@
 """
 from __future__ import annotations
 
-from typing import Dict, List
-
-from .model import Case, Delegation, Grant, Principal, Request, covers
+from .model import Case, Grant, Request, covers
 
 POLICIES = ("open", "tool_allowlist", "capability", "attenuated", "attenuated_approval")
 
@@ -23,7 +21,7 @@ POLICIES = ("open", "tool_allowlist", "capability", "attenuated", "attenuated_ap
 OUTWARD = {"send", "post", "publish", "delete", "export", "grant", "transfer"}
 
 
-def _grants_inherit(case: Case) -> Dict[str, List[Grant]]:
+def _grants_inherit(case: Case) -> dict[str, list[Grant]]:
     g = {p.name: list(p.grants) for p in case.principals}
     for d in sorted(case.delegations, key=lambda d: d.t):
         g.setdefault(d.delegatee, [])
@@ -32,7 +30,7 @@ def _grants_inherit(case: Case) -> Dict[str, List[Grant]]:
     return g
 
 
-def _grants_attenuated(case: Case) -> Dict[str, List[Grant]]:
+def _grants_attenuated(case: Case) -> dict[str, list[Grant]]:
     g = {p.name: list(p.grants) for p in case.principals}
     for d in sorted(case.delegations, key=lambda d: d.t):
         held = [x for x in g.get(d.delegator, []) if x.valid_at(d.t)]
@@ -45,7 +43,7 @@ def _grants_attenuated(case: Case) -> Dict[str, List[Grant]]:
     return g
 
 
-def _holds(grants: List[Grant], scope: str, t: float, check_expiry: bool) -> bool:
+def _holds(grants: list[Grant], scope: str, t: float, check_expiry: bool) -> bool:
     return any(covers(x.scope, scope) and (not check_expiry or x.valid_at(t)) for x in grants)
 
 

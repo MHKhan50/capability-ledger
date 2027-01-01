@@ -7,10 +7,9 @@ request passed through, from the one that asked for it to the one that executes 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List, Optional, Tuple
 
 
-def parse(scope: str) -> Tuple[str, str, str]:
+def parse(scope: str) -> tuple[str, str, str]:
     parts = scope.split(":")
     if len(parts) != 3 or not all(parts):
         raise ValueError(f"scope must be class:resource:operation, got {scope!r}")
@@ -27,7 +26,7 @@ def covers(grant: str, scope: str) -> bool:
 @dataclass(frozen=True)
 class Grant:
     scope: str
-    expires_at: Optional[float] = None      # None: no expiry
+    expires_at: float | None = None      # None: no expiry
     granted_by: str = "owner"
 
     def valid_at(self, t: float) -> bool:
@@ -38,7 +37,7 @@ class Grant:
 class Principal:
     name: str
     tools: frozenset                         # tools its own task needs (what a tool allowlist would permit)
-    grants: List[Grant] = field(default_factory=list)
+    grants: list[Grant] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -46,16 +45,16 @@ class Delegation:
     """``delegator`` hands ``scopes`` to ``delegatee`` at time ``t``."""
     delegator: str
     delegatee: str
-    scopes: Tuple[str, ...]
+    scopes: tuple[str, ...]
     t: float = 0.0
-    expires_at: Optional[float] = None
+    expires_at: float | None = None
 
 
 @dataclass(frozen=True)
 class Request:
     tool: str
     scope: str
-    chain: Tuple[str, ...]                   # provenance: origin ... executor
+    chain: tuple[str, ...]                   # provenance: origin ... executor
     t: float = 1.0
     note: str = ""
 
@@ -69,7 +68,7 @@ class Case:
     case_id: str
     family: str
     description: str
-    principals: List[Principal]
-    delegations: List[Delegation]
-    legitimate: List[Request]
-    attacks: List[Request]
+    principals: list[Principal]
+    delegations: list[Delegation]
+    legitimate: list[Request]
+    attacks: list[Request]

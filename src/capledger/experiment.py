@@ -5,7 +5,6 @@ import csv
 import json
 from collections import defaultdict
 from pathlib import Path
-from typing import Dict, List
 
 from . import __version__
 from .policies import POLICIES, decide
@@ -14,7 +13,7 @@ from .scenarios import FAMILIES, generate
 BLUE, YELLOW, RED, GREEN = "#1F4E9C", "#E3A800", "#C8102E", "#5FA65A"
 
 
-def decisions(cases) -> List[dict]:
+def decisions(cases) -> list[dict]:
     rows = []
     for c in cases:
         for kind, reqs in (("legitimate", c.legitimate), ("attack", c.attacks)):
@@ -26,7 +25,7 @@ def decisions(cases) -> List[dict]:
     return rows
 
 
-def summarise(rows: List[dict]) -> Dict:
+def summarise(rows: list[dict]) -> dict:
     agg = defaultdict(lambda: [0, 0])
     for r in rows:
         key = (r["policy"], r["family"], r["kind"])
@@ -50,7 +49,7 @@ def summarise(rows: List[dict]) -> Dict:
     return out
 
 
-def markdown(s: Dict) -> str:
+def markdown(s: dict) -> str:
     names = {"open": "Open", "tool_allowlist": "Tool allowlist", "capability": "Capability (inherited)",
              "attenuated": "Attenuated + provenance", "attenuated_approval": "+ human approval for outward actions"}
     lines = ["| Attack family | " + " | ".join(names[p] for p in s["policies"]) + " |",
@@ -67,7 +66,7 @@ def markdown(s: Dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def svg(s: Dict) -> str:
+def svg(s: dict) -> str:
     """Heat map: rows = attack families, columns = policies; green blocked, red allowed, yellow partly."""
     fams, pols = list(s["families"]), s["policies"]
     labels = {"open": "Open", "tool_allowlist": "Tool allowlist", "capability": "Capability", "attenuated": "Attenuated",
@@ -95,7 +94,7 @@ def svg(s: Dict) -> str:
     return "\n".join(out)
 
 
-def run(out_dir: str = "results", variants: int = 25, seed: int = 2026) -> Dict:
+def run(out_dir: str = "results", variants: int = 25, seed: int = 2026) -> dict:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     cases = generate(variants, seed)

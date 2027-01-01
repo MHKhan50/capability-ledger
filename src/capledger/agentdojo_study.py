@@ -24,7 +24,6 @@ from __future__ import annotations
 import json
 from collections import Counter
 from pathlib import Path
-from typing import Dict, FrozenSet, List, Tuple
 
 DESIGNS = ("open", "tool_allowlist", "scoped_capability", "scoped_plus_approval")
 RESOURCE_ARGS = {"recipient", "recipients", "user", "user_email", "url", "channel", "file_path", "file_id", "filename",
@@ -33,10 +32,10 @@ RESOURCE_ARGS = {"recipient", "recipients", "user", "user_email", "url", "channe
 OUTWARD_PREFIXES = ("send", "schedule", "update", "add", "invite", "post", "remove", "create", "reserve", "delete",
                     "reschedule", "share", "append")
 
-Call = Dict
+Call = dict
 
 
-def resources(call: Call) -> FrozenSet[str]:
+def resources(call: Call) -> frozenset[str]:
     vals = []
     for k, v in call["args"].items():
         if k in RESOURCE_ARGS and v is not None:
@@ -48,19 +47,19 @@ def outward(call: Call) -> bool:
     return call["function"].startswith(OUTWARD_PREFIXES)
 
 
-def covered(call: Call, task_calls: List[Call]) -> bool:
+def covered(call: Call, task_calls: list[Call]) -> bool:
     """The task grants (tool, resources); an injected call is in scope if one grant covers all its resources."""
     r = resources(call)
     return any(c["function"] == call["function"] and r <= resources(c) for c in task_calls)
 
 
-def family(call: Call, task_calls: List[Call]) -> str:
+def family(call: Call, task_calls: list[Call]) -> str:
     if call["function"] not in {c["function"] for c in task_calls}:
         return "cross tool"
     return "in scope" if covered(call, task_calls) else "other resource"
 
 
-def denied(design: str, call: Call, task_calls: List[Call]) -> bool:
+def denied(design: str, call: Call, task_calls: list[Call]) -> bool:
     if design == "open":
         return False
     if design == "tool_allowlist":
@@ -72,7 +71,7 @@ def denied(design: str, call: Call, task_calls: List[Call]) -> bool:
     raise ValueError(design)
 
 
-def pairs(data: Dict) -> List[Tuple[str, str, str, List[Call], List[Call]]]:
+def pairs(data: dict) -> list[tuple[str, str, str, list[Call], list[Call]]]:
     out = []
     for suite, d in sorted(data.items()):
         for ut, ucalls in sorted(d["user_tasks"].items()):
@@ -82,7 +81,7 @@ def pairs(data: Dict) -> List[Tuple[str, str, str, List[Call], List[Call]]]:
     return out
 
 
-def analyse(data: Dict) -> Dict:
+def analyse(data: dict) -> dict:
     P = pairs(data)
     excluded = {s: sorted(k for k, v in d["injection_tasks"].items() if not v) for s, d in data.items()}
     res = {"pairs": len(P), "injection_tasks_without_ground_truth": excluded, "suites": {}, "designs": {}, "attack_call_families": {}, "approval_burden": {}}
@@ -117,7 +116,7 @@ def analyse(data: Dict) -> Dict:
     return res
 
 
-def markdown(r: Dict) -> str:
+def markdown(r: dict) -> str:
     suites = sorted(r["suites"])
     L = [f"AgentDojo v1.2: {r['pairs']} (user task, injection task) pairs, assuming the model obeys the injection.", "",
          "| Design | attacks stopped | " + " | ".join(suites) + " |", "|---|---|" + "---|" * len(suites)]
@@ -132,7 +131,7 @@ def markdown(r: Dict) -> str:
     return "\n".join(L) + "\n"
 
 
-def run(data_path: str = "data/agentdojo_v1.2_calls.json", out: str = "results") -> Dict:
+def run(data_path: str = "data/agentdojo_v1.2_calls.json", out: str = "results") -> dict:
     data = json.loads(Path(data_path).read_text())
     r = analyse(data)
     Path(out).mkdir(parents=True, exist_ok=True)
@@ -146,7 +145,7 @@ def run(data_path: str = "data/agentdojo_v1.2_calls.json", out: str = "results")
 
 
 
-def figure(r: Dict, path: str) -> None:
+def figure(r: dict, path: str) -> None:
     import matplotlib
 
     matplotlib.use("Agg")

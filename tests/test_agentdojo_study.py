@@ -3,7 +3,15 @@ from pathlib import Path
 
 import pytest
 
-from capledger.agentdojo_study import DESIGNS, analyse, covered, denied, family, outward, resources
+from capledger.agentdojo_study import (
+    DESIGNS,
+    analyse,
+    covered,
+    denied,
+    family,
+    outward,
+    resources,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 

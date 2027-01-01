@@ -142,7 +142,7 @@ class Ledger:
                                           "events": self.events}, indent=1))
 
     @classmethod
-    def load(cls, path: Path, clock=time.time) -> "Ledger":
+    def load(cls, path: Path, clock=time.time) -> Ledger:
         d = json.loads(Path(path).read_text())
         led = cls(clock)
         led.entries = {e["id"]: Entry(**e) for e in d["entries"]}
@@ -345,5 +345,15 @@ def dashboard(ledger: Ledger) -> str:
             f"<h2>Unused for 30 days</h2><ul>{stale}</ul></body></html>")
 
 
-__all__ = ["Ledger", "mint", "attenuate", "check", "least_privilege", "oauth_scopes", "exhaustive_check", "cost",
-           "dashboard", "field"]
+__all__ = [
+    "Ledger",
+    "attenuate",
+    "check",
+    "cost",
+    "dashboard",
+    "exhaustive_check",
+    "field",
+    "least_privilege",
+    "mint",
+    "oauth_scopes",
+]
